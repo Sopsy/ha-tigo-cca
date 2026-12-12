@@ -1,0 +1,287 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "cellular_up": {
+        "default": "mdi:antenna",
+        "state": {
+          "off": "mdi:signal-off",
+          "on": "mdi:antenna"
+        }
+      },
+      "gateway_comm_ok": {
+        "default": "mdi:serial-port",
+        "state": {
+          "off": "mdi:lan-disconnect",
+          "on": "mdi:serial-port"
+        }
+      },
+      "internet_ok": {
+        "default": "mdi:web-check",
+        "state": {
+          "off": "mdi:web-off",
+          "on": "mdi:web-check"
+        }
+      },
+      "inverter_ok": {
+        "default": "mdi:current-ac",
+        "state": {
+          "off": "mdi:power-plug-off-outline",
+          "on": "mdi:current-ac"
+        }
+      },
+      "modules_comm_ok": {
+        "default": "mdi:access-point-network",
+        "state": {
+          "off": "mdi:access-point-network-off",
+          "on": "mdi:access-point-network"
+        }
+      }
+    },
+    "button": {
+      "enable_data_logging": {
+        "default": "mdi:database-cog-outline"
+      },
+      "reboot_cca": {
+        "default": "mdi:restart"
+      },
+      "run_network_test": {
+        "default": "mdi:lan-check"
+      },
+      "start_discovery": {
+        "default": "mdi:radar"
+      },
+      "sync_cloud_now": {
+        "default": "mdi:cloud-sync-outline"
+      },
+      "test_gateways": {
+        "default": "mdi:access-point-check"
+      },
+      "turn_modules_on": {
+        "default": "mdi:solar-power"
+      }
+    },
+    "number": {
+      "hw_vout_limit": {
+        "default": "mdi:flash-alert"
+      }
+    },
+    "sensor": {
+      "ac_loss": {
+        "default": "mdi:transmission-tower-off"
+      },
+      "active_status": {
+        "default": "mdi:check-network-outline"
+      },
+      "array_mismatch_pct": {
+        "default": "mdi:chart-bell-curve-cumulative"
+      },
+      "avg_rssi": {
+        "default": "mdi:wifi-strength-3"
+      },
+      "avg_temp": {
+        "default": "mdi:thermometer"
+      },
+      "buck_ratio": {
+        "default": "mdi:arrow-collapse-down"
+      },
+      "cal_string": {
+        "default": "mdi:chip"
+      },
+      "cellular_carrier": {
+        "default": "mdi:sim"
+      },
+      "cellular_signal": {
+        "default": "mdi:signal-cellular-2"
+      },
+      "channel": {
+        "default": "mdi:radio-tower"
+      },
+      "connected_modules": {
+        "default": "mdi:solar-panel"
+      },
+      "discovery_mode": {
+        "default": "mdi:radar"
+      },
+      "discovery_percent": {
+        "default": "mdi:progress-check"
+      },
+      "efficiency": {
+        "default": "mdi:percent-circle-outline"
+      },
+      "enemies_count": {
+        "default": "mdi:shield-alert-outline"
+      },
+      "energy_kwh": {
+        "default": "mdi:solar-panel-large"
+      },
+      "found_gateways": {
+        "default": "mdi:access-point-network"
+      },
+      "found_modules": {
+        "default": "mdi:solar-panel"
+      },
+      "hops": {
+        "default": "mdi:transit-connection-variant"
+      },
+      "hw_vout_limit": {
+        "default": "mdi:flash-alert"
+      },
+      "iin": {
+        "default": "mdi:current-dc"
+      },
+      "impedance": {
+        "default": "mdi:omega"
+      },
+      "iout": {
+        "default": "mdi:current-dc"
+      },
+      "ip_address": {
+        "default": "mdi:ip-network"
+      },
+      "last_cloud_sync": {
+        "default": "mdi:cloud-clock"
+      },
+      "last_discovery_update": {
+        "default": "mdi:clock-check-outline"
+      },
+      "last_web_report_update": {
+        "default": "mdi:web-clock"
+      },
+      "latency": {
+        "default": "mdi:timer-outline"
+      },
+      "led_colour": {
+        "default": "mdi:palette"
+      },
+      "led_status": {
+        "default": "mdi:led-on"
+      },
+      "max_temp": {
+        "default": "mdi:thermometer-chevron-up"
+      },
+      "min_rssi": {
+        "default": "mdi:wifi-strength-1-alert"
+      },
+      "mppt": {
+        "default": "mdi:alpha-m-circle-outline"
+      },
+      "network_type": {
+        "default": "mdi:ethernet"
+      },
+      "optimizing_modules_count": {
+        "default": "mdi:tune-vertical"
+      },
+      "pin": {
+        "default": "mdi:solar-power"
+      },
+      "pout": {
+        "default": "mdi:lightning-bolt"
+      },
+      "pwm": {
+        "default": "mdi:pulse"
+      },
+      "pwm_percent": {
+        "default": "mdi:sine-wave"
+      },
+      "pv_off_state": {
+        "default": "mdi:power-standby"
+      },
+      "recovered_energy_kwh": {
+        "default": "mdi:meter-electric-outline"
+      },
+      "recovered_power": {
+        "default": "mdi:lightning-bolt-circle"
+      },
+      "rssi": {
+        "default": "mdi:wifi-strength-2"
+      },
+      "serial_number": {
+        "default": "mdi:barcode"
+      },
+      "string_id": {
+        "default": "mdi:vector-line"
+      },
+      "string_performance_ratio": {
+        "default": "mdi:chart-line"
+      },
+      "tap_recovered_energy_kwh": {
+        "default": "mdi:meter-electric-outline"
+      },
+      "temp": {
+        "default": "mdi:thermometer"
+      },
+      "total_energy_kwh": {
+        "default": "mdi:solar-panel-large"
+      },
+      "total_gateways": {
+        "default": "mdi:access-point"
+      },
+      "total_modules": {
+        "default": "mdi:counter"
+      },
+      "total_pin": {
+        "default": "mdi:solar-power"
+      },
+      "total_pout": {
+        "default": "mdi:solar-power-variant"
+      },
+      "total_power": {
+        "default": "mdi:solar-power"
+      },
+      "total_recovered_power": {
+        "default": "mdi:lightning-bolt-circle"
+      },
+      "total_ts4_consumption": {
+        "default": "mdi:flash-alert-outline"
+      },
+      "traceroute": {
+        "default": "mdi:routes"
+      },
+      "ts4_power_consumption": {
+        "default": "mdi:flash-alert-outline"
+      },
+      "ts4_recovered_energy_kwh": {
+        "default": "mdi:meter-electric-outline"
+      },
+      "vin": {
+        "default": "mdi:flash"
+      },
+      "vout": {
+        "default": "mdi:flash-triangle"
+      },
+      "wifi_ssid": {
+        "default": "mdi:wifi"
+      }
+    },
+    "switch": {
+      "ac_loss": {
+        "default": "mdi:transmission-tower-off",
+        "state": {
+          "off": "mdi:transmission-tower",
+          "on": "mdi:transmission-tower-off"
+        }
+      },
+      "cloud_upload": {
+        "default": "mdi:cloud-upload-outline",
+        "state": {
+          "off": "mdi:cloud-off-outline",
+          "on": "mdi:cloud-upload-outline"
+        }
+      },
+      "pv_off": {
+        "default": "mdi:power-standby",
+        "state": {
+          "off": "mdi:solar-power",
+          "on": "mdi:power-off"
+        }
+      },
+      "ssh_access": {
+        "default": "mdi:console",
+        "state": {
+          "off": "mdi:console-line",
+          "on": "mdi:console"
+        }
+      }
+    }
+  }
+}

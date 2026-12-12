@@ -1,0 +1,30 @@
+{
+  "domain": "tigo_cca",
+  "name": "Tigo CCA",
+  "after_dependencies": ["bluetooth"],
+  "bluetooth": [
+    {
+      "connectable": true,
+      "manufacturer_id": 17001,
+      "manufacturer_data_start": [84, 105, 103, 111]
+    },
+    {
+      "connectable": true,
+      "local_name": "04C05B*"
+    },
+    {
+      "connectable": true,
+      "service_uuid": "d3dadcba-e4fa-4016-ba33-8bcc671999a7"
+    }
+  ],
+  "categories": ["energy.solar_batteries"],
+  "codeowners": ["@Sopsy"],
+  "config_flow": true,
+  "connectivity": ["network", "bluetooth"],
+  "documentation": "https://github.com/Sopsy/ha-tigo-cca",
+  "integration_type": "hub",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/Sopsy/ha-tigo-cca/issues",
+  "requirements": [],
+  "version": "2026.12.0"
+}
