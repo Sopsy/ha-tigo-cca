@@ -1,0 +1,350 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "bluetooth_confirm": {
+        "title": "Set up {name}",
+        "description": "Query {name} over Bluetooth to check its identity and suggest its local web address?"
+      },
+      "user": {
+        "title": "Connect to Tigo CCA",
+        "description": "Enter the local web address of your CCA. Bluetooth is optional and can suggest an address. Use HTTP Basic credentials only on a trusted network.",
+        "data": {
+          "web_origin": "CCA web address (e.g. http://192.168.1.50)",
+          "web_username": "Web username (if required)",
+          "web_password": "Web password",
+          "powersets_password": "Power settings password (optional, for AC loss / Vout limit)",
+          "diag_interval": "Diagnostics update interval",
+          "disable_cloud": "Disable cloud uploads",
+          "installer_access": "Show installer controls",
+          "ssh_management": "Use operator-provided HTTPS SSH management endpoint"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure Tigo CCA",
+        "description": "Connect to the same CCA over its local web interface. Enable SSH management only if your HTTPS origin provides the management endpoint described in the README.",
+        "data": {
+          "web_origin": "CCA web address",
+          "web_username": "CCA web username (optional)",
+          "web_password": "CCA web password (leave blank to keep saved password)",
+          "powersets_password": "Power settings password (leave blank to keep saved password)",
+          "clear_powersets_password": "Clear saved power settings password",
+          "diag_interval": "Diagnostics update interval",
+          "disable_cloud": "Disable cloud uploads (set datacenter to 127.0.0.1)",
+          "installer_access": "Show installer controls",
+          "ssh_management": "Use operator-provided HTTPS SSH management endpoint"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not read the CCA identity. Check the web address, credentials and local web server.",
+      "cloud_config_failed": "The CCA did not confirm the cloud upload setting.",
+      "invalid_web_origin": "Enter an http or https origin only (for example, http://192.168.1.50), without credentials, path, query, or fragment.",
+      "ssh_requires_https": "SSH service management requires HTTPS and a web username and password.",
+      "ssh_requires_installer": "Enable installer controls to use the SSH management endpoint.",
+      "web_auth_incomplete": "Enter both the CCA web username and password, or leave both blank."
+    },
+    "abort": {
+      "already_configured": "Device is already configured",
+      "invalid_address": "Discovered Bluetooth address is not valid",
+      "reconfigure_successful": "Reconfiguration was successful",
+      "wrong_device": "The web address belongs to a different CCA."
+    }
+  },
+  "issues": {
+    "http_unavailable": {
+      "title": "Web server not responding on {name}",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Reboot {name} over Bluetooth?",
+            "description": "Check the CCA’s power and network connection first. If its web server is still unreachable, confirming will reboot this CCA over Bluetooth and briefly interrupt monitoring.",
+            "submit": "Reboot if still unreachable"
+          }
+        },
+        "error": {
+          "ble_unavailable": "This CCA is no longer in Bluetooth range. Check the adapter or Bluetooth proxy and try again.",
+          "reboot_failed": "The CCA did not confirm the reboot. Allow time for it to restart and check the connection before trying again."
+        },
+        "abort": {
+          "no_longer_available": "This repair is no longer available."
+        },
+        "create_entry": {
+          "default": "The CCA accepted the reboot command. Readings will resume when its web server responds.",
+          "http_recovered": "The web server is responding again. The CCA was not rebooted.",
+          "check_configuration": "No reboot was sent. Check the configured web address, credentials and HTTPS settings."
+        }
+      }
+    }
+  },
+  "selector": {
+    "diag_interval": {
+      "options": {
+        "60": "1 minute",
+        "300": "5 minutes",
+        "900": "15 minutes",
+        "3600": "1 hour"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "cellular_up": {
+        "name": "Cellular connection"
+      },
+      "gateway_comm_ok": {
+        "name": "TAP gateway communication"
+      },
+      "internet_ok": {
+        "name": "Internet connectivity"
+      },
+      "inverter_ok": {
+        "name": "Inverter communication"
+      },
+      "modules_comm_ok": {
+        "name": "TS4 modules communication"
+      }
+    },
+    "button": {
+      "enable_data_logging": {
+        "name": "Enable data logging and restart DCID"
+      },
+      "reboot_cca": {
+        "name": "Reboot CCA"
+      },
+      "run_network_test": {
+        "name": "Run network connectivity test"
+      },
+      "start_discovery": {
+        "name": "Start TS4 discovery"
+      },
+      "sync_cloud_now": {
+        "name": "Push data to cloud now"
+      },
+      "test_gateways": {
+        "name": "Test TAP gateways and restart mesh"
+      },
+      "turn_modules_on": {
+        "name": "Turn TS4 modules on"
+      }
+    },
+    "number": {
+      "hw_vout_limit": {
+        "name": "Hardware Vout limit"
+      }
+    },
+    "sensor": {
+      "ac_loss": {
+        "name": "AC loss state"
+      },
+      "active_status": {
+        "name": "Active configuration status"
+      },
+      "array_mismatch_pct": {
+        "name": "Array mismatch index"
+      },
+      "avg_rssi": {
+        "name": "Average RSSI"
+      },
+      "avg_temp": {
+        "name": "Average module temperature"
+      },
+      "buck_ratio": {
+        "name": "Voltage buck ratio"
+      },
+      "cal_string": {
+        "name": "Calibration string"
+      },
+      "cellular_carrier": {
+        "name": "Cellular carrier"
+      },
+      "cellular_signal": {
+        "name": "Cellular signal"
+      },
+      "channel": {
+        "name": "Wireless channel"
+      },
+      "connected_modules": {
+        "name": "Connected modules"
+      },
+      "discovery_mode": {
+        "name": "Discovery mode"
+      },
+      "discovery_percent": {
+        "name": "Discovery progress"
+      },
+      "efficiency": {
+        "name": "Conversion efficiency"
+      },
+      "enemies_count": {
+        "name": "Foreign neighbor modules"
+      },
+      "energy_kwh": {
+        "name": "Output energy"
+      },
+      "found_gateways": {
+        "name": "Discovered TAPs"
+      },
+      "found_modules": {
+        "name": "Discovered modules"
+      },
+      "hops": {
+        "name": "Mesh hops"
+      },
+      "hw_vout_limit": {
+        "name": "Hardware Vout limit"
+      },
+      "iin": {
+        "name": "Input current (Iin)"
+      },
+      "impedance": {
+        "name": "Panel impedance"
+      },
+      "iout": {
+        "name": "Output current (Iout)"
+      },
+      "ip_address": {
+        "name": "IP address"
+      },
+      "last_cloud_sync": {
+        "name": "Last cloud sync"
+      },
+      "last_discovery_update": {
+        "name": "Last discovery snapshot"
+      },
+      "last_web_report_update": {
+        "name": "Last power report"
+      },
+      "latency": {
+        "name": "Report latency"
+      },
+      "led_colour": {
+        "name": "LED color"
+      },
+      "led_status": {
+        "name": "LED status"
+      },
+      "max_temp": {
+        "name": "Max module temperature"
+      },
+      "min_rssi": {
+        "name": "Minimum RSSI"
+      },
+      "mppt": {
+        "name": "MPPT input"
+      },
+      "network_type": {
+        "name": "Network interface"
+      },
+      "optimizing_modules_count": {
+        "name": "Actively optimizing modules"
+      },
+      "pin": {
+        "name": "Input power (Pin)"
+      },
+      "pout": {
+        "name": "Output power (Pout)"
+      },
+      "pwm": {
+        "name": "Duty cycle (raw PWM)"
+      },
+      "pwm_percent": {
+        "name": "Duty cycle"
+      },
+      "pv_off_state": {
+        "name": "PV-OFF state"
+      },
+      "recovered_energy_kwh": {
+        "name": "Total recovered energy"
+      },
+      "recovered_power": {
+        "name": "Recovered power"
+      },
+      "rssi": {
+        "name": "RSSI"
+      },
+      "serial_number": {
+        "name": "Serial number"
+      },
+      "string_id": {
+        "name": "String ID"
+      },
+      "string_performance_ratio": {
+        "name": "String peer performance"
+      },
+      "tap_recovered_energy_kwh": {
+        "name": "Recovered energy"
+      },
+      "temp": {
+        "name": "Temperature"
+      },
+      "total_energy_kwh": {
+        "name": "Total array energy"
+      },
+      "total_gateways": {
+        "name": "Configured TAPs"
+      },
+      "total_modules": {
+        "name": "Configured modules"
+      },
+      "total_pin": {
+        "name": "Total input power"
+      },
+      "total_pout": {
+        "name": "Total output power"
+      },
+      "total_power": {
+        "name": "Total power"
+      },
+      "total_recovered_power": {
+        "name": "Total recovered power"
+      },
+      "total_ts4_consumption": {
+        "name": "Total TS4 power consumption"
+      },
+      "traceroute": {
+        "name": "Mesh route"
+      },
+      "ts4_power_consumption": {
+        "name": "TS4 power consumption"
+      },
+      "ts4_recovered_energy_kwh": {
+        "name": "Recovered energy"
+      },
+      "vin": {
+        "name": "Input voltage (Vin)"
+      },
+      "vout": {
+        "name": "Output voltage (Vout)"
+      },
+      "wifi_ssid": {
+        "name": "Wi-Fi SSID"
+      }
+    },
+    "switch": {
+      "ac_loss": {
+        "name": "AC loss rapid shutdown"
+      },
+      "cloud_upload": {
+        "name": "Cloud uploads"
+      },
+      "pv_off": {
+        "name": "PV-OFF rapid shutdown"
+      },
+      "ssh_access": {
+        "name": "SSH access"
+      }
+    }
+  },
+  "exceptions": {
+    "command_failed": {
+      "message": "The CCA web request failed: {error}"
+    },
+    "ssh_cannot_disable": {
+      "message": "SSH can only be started from Home Assistant. Stop the SSH service outside the integration."
+    },
+    "update_failed": {
+      "message": "Could not read the CCA web interface: {error}"
+    }
+  }
+}
